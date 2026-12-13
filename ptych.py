@@ -99,14 +99,6 @@ def normalize_probe(probe, xgrid, ygrid, ix_start, ix_end, iy_start, iy_end):
     return probe
 
 def centered_crop(psi_f, detector_size): #l 728
-    """Return the detector crop using the same indices as timstemv1.6.f90.
-
-    Fortran uses zero-based-equivalent starts of
-    ``N//2 - bfdiscsize//2`` with ``detector_size = bfdiscsize + 1``.
-    Its bounds checks repeat the nearest edge pixel if the requested crop
-    extends outside the Fourier grid; the explicit loops below preserve that
-    behavior and always return exactly ``detector_size x detector_size``.
-    """
 
     bfdiscsize = detector_size - 1
     start_x = psi_f.shape[0] // 2 - bfdiscsize // 2
